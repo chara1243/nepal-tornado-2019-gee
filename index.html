@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapping Nepal's First Recorded Tornado | Bara–Parsa 2019</title>
+  <meta name="description" content="Satellite change detection and exposure analysis of the 31 March 2019 Bara–Parsa tornado in Nepal using Google Earth Engine.">
+  <meta name="author" content="Charan Bhattarai">
+  <meta name="theme-color" content="#0b1220">
+  <meta property="og:title" content="Mapping Nepal's First Recorded Tornado">
+  <meta property="og:description" content="Sentinel-2 change detection, population exposure and Nepal-wide context for the 31 March 2019 Bara–Parsa tornado.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌪️</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top">🌪️ <span>Nepal Tornado 2019</span></a>
+    <nav>
+      <a href="#impact">Impact</a>
+      <a href="#track">Track</a>
+      <a href="#method">Method</a>
+      <a href="#run">Run it</a>
+      <a href="#limits">Limits</a>
+      <a class="btn btn-small" href="https://github.com/chara1243/nepal-tornado-2019-gee" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="vortex" aria-hidden="true"></canvas>
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">Google Earth Engine · Remote Sensing · Bara–Parsa, Nepal</p>
+        <h1>Mapping Nepal's <span class="grad">First Recorded Tornado</span></h1>
+        <p class="lead">Satellite change detection and exposure analysis of the 31 March 2019 Bara–Parsa tornado.</p>
+        <div class="cta">
+          <a class="btn" href="#track">Explore the track</a>
+          <a class="btn btn-ghost" href="#run">Run the analysis</a>
+        </div>
+        <p class="byline">By <strong>Charan Bhattarai</strong></p>
+      </div>
+      <a class="scroll-hint" href="#impact" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- IMPACT -->
+    <section id="impact" class="section">
+      <div class="wrap">
+        <h2 class="reveal">Impact at a glance</h2>
+        <p class="sub reveal">Figures as compiled in the analysis script from the DHM/SEN 2019 survey report. Verify against the original report before citing.</p>
+        <div class="stats">
+          <div class="card stat reveal"><b data-count="28">0</b><span>Deaths</span></div>
+          <div class="card stat reveal"><b data-count="1176">0</b><span>Injured</span></div>
+          <div class="card stat reveal"><b data-count="1273">0</b><span>Homes destroyed</span></div>
+          <div class="card stat reveal"><b data-count="1348">0</b><span>Homes damaged</span></div>
+          <div class="card stat reveal"><b data-count="3291">0</b><span>Families affected</span></div>
+          <div class="card stat reveal"><b data-count="43.6" data-decimals="1">0</b><span>km track (Bara–Parsa)</span></div>
+          <div class="card stat reveal"><b data-count="750">0</b><span>m max path width</span></div>
+          <div class="card stat reveal"><b>EF3</b><span>Intensity</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRACK -->
+    <section id="track" class="section alt">
+      <div class="wrap">
+        <h2 class="reveal">The 14-section track</h2>
+        <p class="sub reveal">South-eastward from Sokhuwa-Parsauni to Bairiya, roughly 19:20 to 20:15 NPT. Hover or tap a village.</p>
+        <div class="track-grid">
+          <div class="card map-card reveal">
+            <svg id="trackSvg" viewBox="0 0 760 700" role="img" aria-label="Schematic map of the tornado track"></svg>
+            <button class="btn btn-small" id="replay" type="button">↻ Replay</button>
+          </div>
+          <div class="side">
+            <div class="card reveal" id="villageInfo">
+              <h3>Select a village</h3>
+              <p>Hover or tap a marker on the track to see details.</p>
+            </div>
+            <div class="card table-card reveal">
+              <table>
+                <thead><tr><th>#</th><th>Section</th><th>km</th><th>Bearing</th></tr></thead>
+                <tbody id="sectionRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="note reveal">Schematic only. Coordinates are from the report table used in the script and are not a substitute for the Earth Engine map.</p>
+      </div>
+    </section>
+
+    <!-- METHOD -->
+    <section id="method" class="section">
+      <div class="wrap">
+        <h2 class="reveal">Method</h2>
+        <div class="steps">
+          <article class="card step reveal"><i>1</i><h3>Composite</h3><p>Cloud-masked Sentinel-2 median composites for 6–31 Mar and 1–15 Apr 2019.</p></article>
+          <article class="card step reveal"><i>2</i><h3>Indices</h3><p>NDVI, NBR and BSI. NDVI loss and BSI gain feed the score.</p></article>
+          <article class="card step reveal"><i>3</i><h3>Control z-score</h3><p>Change is standardised against the rest of Bara and Parsa to absorb harvest-season effects.</p></article>
+          <article class="card step reveal"><i>4</i><h3>Classify</h3><p>Relative classes: &gt;1 low, &gt;2 moderate, &gt;3 high. Not validated damage.</p></article>
+          <article class="card step reveal"><i>5</i><h3>Exposure</h3><p>Land cover, WorldPop population, night lights, by zone and by section.</p></article>
+          <article class="card step reveal"><i>6</i><h3>Nepal context</h3><p>Nearby districts, track length per district, Terai share, Chitwan NP.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUN -->
+    <section id="run" class="section alt">
+      <div class="wrap">
+        <h2 class="reveal">Run it yourself</h2>
+        <ol class="run-list reveal">
+          <li>Open the <a href="https://code.earthengine.google.com" target="_blank" rel="noopener">Earth Engine Code Editor</a>.</li>
+          <li>Paste <code>gee/nepal_tornado_2019_analysis.js</code> from the repository.</li>
+          <li>Point the two asset paths to assets you own and set <code>DISTRICT_FIELD</code>.</li>
+          <li>Click <strong>Run</strong>, then start the exports from the Tasks tab.</li>
+        </ol>
+        <div class="code reveal">
+          <div class="code-bar">
+            <span>gee/nepal_tornado_2019_analysis.js (top of file)</span>
+            <button class="btn btn-small" id="copyBtn" type="button">Copy</button>
+          </div>
+<pre><code id="codeBlock">var BPT = ee.FeatureCollection("projects/YOUR_PROJECT/assets/Baraandparsa");
+var Nepal = ee.FeatureCollection("projects/YOUR_PROJECT/assets/Nepal_Districts");
+
+var DISTRICT_FIELD = 'DISTRICT';        // check the printed Nepal properties
+var PRE_START  = '2019-03-06', PRE_END  = '2019-03-31';
+var POST_START = '2019-04-01', POST_END = '2019-04-15';</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIMITS -->
+    <section id="limits" class="section">
+      <div class="wrap">
+        <h2 class="reveal">Limitations</h2>
+        <ul class="limits">
+          <li class="card reveal">Damage classes are <strong>relative change scores</strong>, not validated damage.</li>
+          <li class="card reveal">Harvest, ploughing, shadows and residual cloud can mimic damage in optical imagery.</li>
+          <li class="card reveal">WorldPop is modelled population, not census data.</li>
+          <li class="card reveal">ERA5-Land (about 9 km) cannot resolve a tornado, and there is no CAPE, shear or radar in Earth Engine for this event.</li>
+          <li class="card reveal">The Chitwan extension shown in the script is an estimate, not surveyed.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 <strong>Charan Bhattarai</strong> · MIT License</p>
+    <p class="muted">Built with Google Earth Engine, Sentinel-2, WorldPop, Dynamic World, ERA5-Land and more.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
