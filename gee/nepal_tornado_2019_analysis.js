@@ -14,8 +14,8 @@
 //   9. Exports (tables + rasters)
 // =====================================================================
 
-var BPT = ee.FeatureCollection("projects/mygeepr/assets/Baraandparsa");
-var Nepal = ee.FeatureCollection("projects/mygeepr/assets/Nepal_Districts");
+var BPT = ee.FeatureCollection("projects/kkjj/assets/Baraandparsa");
+var Nepal = ee.FeatureCollection("projects/jjj/assets/hggjg");
 
 // ---------------------------------------------------------------------
 // 0. CONFIG  (edit here)
